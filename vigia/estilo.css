@@ -21,6 +21,14 @@ h2 { font-size: 23px; line-height: 1.25; margin: 34px 0 6px; padding-left: 12px;
 .caja b { display: block; }
 .caja.oro { background: #fbefc4; border-color: #fbefc4; }
 .caja.azul { background: #e2eaf8; border-color: #e2eaf8; }
+.caja.rojo { background: #fbe3e1; border-color: #fbe3e1; }
+.caja.marino { background: var(--navy); border-color: var(--navy); color: #fff; }
+.caja.marino span { color: #f0c94f; font-size: 15px; font-weight: 700; }
+ul { list-style: none; margin: 0; padding: 0; }
+ul li { position: relative; padding: 8px 0 8px 36px; }
+ul li::before { position: absolute; left: 4px; font-weight: 700; }
+.si li::before { content: "✓"; color: #1d6b3a; }
+.no li::before { content: "✕"; color: #a32020; }
 ol { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
 ol li { counter-increment: paso; position: relative; padding: 14px 0 14px 52px; border-bottom: 1px solid var(--line); }
 ol li::before { content: counter(paso); position: absolute; left: 0; top: 14px; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; display: grid; place-items: center; }
