@@ -1,0 +1,30 @@
+/* Página de descarga de VIGIA. Letra grande y contraste alto: muchos usuarios
+   son personas mayores. Sin letras ni archivos de terceros. */
+:root { --navy: #10263e; --ink: #0a1630; --gold: #d4af37; --soft: #3b4a60; --line: #d5dce8; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #f4f6fa; color: var(--ink); font: 18px/1.5 Roboto, "Segoe UI", system-ui, Arial, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
+a { color: #1d4f8a; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+h1 { font-size: 26px; line-height: 1.25; margin: 28px 0 8px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 34px 0 6px; padding-left: 12px; border-left: 6px solid var(--gold); }
+.marca { display: flex; gap: 18px; align-items: center; background: var(--navy); color: #fff; border-radius: 18px; padding: 16px; }
+.marca img { width: 98px; height: 119px; flex: none; }
+.marca h1 { font-size: 24px; margin: 0; }
+.marca p { margin: 6px 0 0; color: #d5deea; }
+.boton { display: block; text-align: center; font-weight: 700; font-size: 21px; padding: 17px; border-radius: 32px; margin: 18px 0 8px; background: var(--gold); color: var(--ink); text-decoration: none; }
+.boton.borde { background: #fff; border: 2px solid var(--navy); font-size: 18px; padding: 13px; }
+.nota { color: var(--soft); font-size: 16px; }
+.centro { text-align: center; }
+.caja { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
+.caja b { display: block; }
+.caja.oro { background: #fbefc4; border-color: #fbefc4; }
+.caja.azul { background: #e2eaf8; border-color: #e2eaf8; }
+ol { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+ol li { counter-increment: paso; position: relative; padding: 14px 0 14px 52px; border-bottom: 1px solid var(--line); }
+ol li::before { content: counter(paso); position: absolute; left: 0; top: 14px; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; display: grid; place-items: center; }
+ol b { display: block; }
+.pc { display: none; }
+.pc img { width: 210px; height: 210px; image-rendering: pixelated; }
+@media (min-width: 900px) and (hover: hover) { .pc { display: block; text-align: center; } }
