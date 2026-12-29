@@ -1,35 +1,21 @@
 <!--
 ARCHIVO: index.html
-RUTA SUGERIDA: /index.html
-VERSIÓN ANTERIOR: v3.2.1
-VERSIÓN NUEVA: v4.0.0
-FECHA: 2026-11-13
-PROYECTO: JVSys Home Corporativo / Campaña Cierre 2026
-ELABORADO POR: JVSys
+VERSIÓN ANTERIOR: v4.0.0
+VERSIÓN NUEVA: v5.0.0
+FECHA: 2026-12-23
+PROYECTO: JVSys Home Corporativo / Portada 2027
 
 DESCRIPCIÓN:
-Home de fin de año enfocado en INSIGHT (Diagnóstico Digital de Cierre 2026 sin costo)
-y en NexoPay como plataforma de cobro que llega en 2027.
+Portada con las cuatro plataformas de JVSys en un círculo dividido en partes iguales:
+VIGIA, Insight, NUMAX y NexoPay. El contenido de Insight se conserva debajo.
 
 MOTIVO DE VERSIÓN:
-- Insight pasa a ser el producto principal; el botón principal lleva a https://insight.jvsys.com.mx
-- NexoPay se presenta como "Próximamente 2027" (sin porcentaje de avance ni notas internas).
-- Condo Admin, NidoSys e Invicta pasan a una mención discreta en el pie de página.
-- Se retira "Portal Clientes" del menú; queda como enlace pequeño en el pie para clientes actuales.
-- Se carga de verdad GA4 (G-PM370DBFWH). La v3.2.1 lo documentaba pero no incluía el script.
-- Eventos nuevos: click_insight_diagnostico, click_whatsapp_insight, click_whatsapp_nexopay,
-  click_whatsapp_general, click_portal_clientes.
-- La barra de campaña se oculta sola después del 31 de diciembre de 2026.
-- Se conservan colores corporativos, Arial y WhatsApp 222 114 4015.
+- Portada nueva con el círculo y un bloque que explica cada plataforma.
+- Se retiran la barra de campaña y los textos que vencían el 31 de diciembre de 2026.
+- Eventos nuevos: click_vigia, click_numax. Se conservan los anteriores.
+- El enlace de VIGIA requiere que exista /vigia.
 
-ARCHIVOS REQUERIDOS:
-- index.html
-- Logo_JVsys.png
-- Logo_Insight.webp (nuevo)
-- Logo_NexoPay.png
-- favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png
-
-INICIO DE ARCHIVO
+ARCHIVOS REQUERIDOS (además de los de v4.0.0): carpeta img/ con el símbolo de cada plataforma.
 -->
 <!DOCTYPE html>
 <html lang="es-MX">
@@ -37,8 +23,8 @@ INICIO DE ARCHIVO
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  <title>JVSys Insight | Diagnóstico digital de cierre 2026 sin costo</title>
-  <meta name="description" content="Insight revisa tu sitio web, tu correo y tu marca, y te dice en lenguaje simple qué corregir primero antes de invertir en 2027. Diagnóstico de cierre sin costo hasta el 31 de diciembre." />
+  <title>JVSys | VIGIA, Insight, NUMAX y NexoPay</title>
+  <meta name="description" content="JVSys crea tecnología clara para tu familia y tu negocio: VIGIA, Insight, NUMAX y NexoPay." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#020814" />
 
@@ -47,8 +33,8 @@ INICIO DE ARCHIVO
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
-  <meta property="og:title" content="Diagnóstico digital de cierre 2026 sin costo | JVSys Insight" />
-  <meta property="og:description" content="Descubre qué corregir en tu sitio web, tu correo y tu marca antes de invertir en 2027." />
+  <meta property="og:title" content="JVSys | Tecnología clara para tu familia y tu negocio" />
+  <meta property="og:description" content="Conoce VIGIA, Insight, NUMAX y NexoPay, las plataformas de JVSys." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_MX" />
 
@@ -126,14 +112,51 @@ INICIO DE ARCHIVO
     .btn-ghost:hover { border-color: var(--line-gold); }
     .btn-sm { min-height: 42px; padding: 0 18px; font-size: 14px; border-radius: 12px; }
 
-    /* ---------- barra de campaña ---------- */
-    .promo {
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      color: var(--deep-0);
-      font-size: 14px; font-weight: 700;
+    /* ---------- portada: círculo de plataformas ---------- */
+    .portada-fondo{background:var(--deep-0)}
+    .portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,660px);gap:56px;align-items:center;padding-block:44px 72px}
+    .pie{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;width:100%;aspect-ratio:1/1}
+    .q{display:flex;box-sizing:border-box;transition:transform .18s ease}
+    .q1{border-top-left-radius:100%;justify-content:flex-end;align-items:flex-end;padding:0 34px 54px 0}
+    .q2{border-top-right-radius:100%;justify-content:flex-start;align-items:flex-end;padding:0 0 54px 34px}
+    .q3{border-bottom-left-radius:100%;justify-content:flex-end;align-items:flex-start;padding:28px 26px 0 0}
+    .q4{border-bottom-right-radius:100%;justify-content:flex-start;align-items:flex-start;padding:28px 0 0 26px}
+    .q1:hover,.q1:focus-visible{transform:translate(-7px,-7px)}
+    .q2:hover,.q2:focus-visible{transform:translate(7px,-7px)}
+    .q3:hover,.q3:focus-visible{transform:translate(-7px,7px)}
+    .q4:hover,.q4:focus-visible{transform:translate(7px,7px)}
+    .pie .cont{width:226px;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .pie .mark{width:84px;height:84px;object-fit:contain}
+    .pie .name{font-size:28px;font-weight:900;letter-spacing:-.01em;line-height:1.1;margin-top:10px}
+    .pie .tag{font-size:13px;font-weight:700;line-height:1.3;margin-top:4px;text-wrap:balance}
+    .pie .line{font-size:15px;font-weight:500;line-height:1.35;margin-top:8px;text-wrap:balance}
+    .pie .hub{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;box-shadow:0 0 0 10px #020814;background:#fff}
+    .row{display:grid;grid-template-columns:64px 230px minmax(0,1fr) 200px;gap:28px;align-items:center;padding:28px 0;border-top:1px solid rgba(197,215,233,.18)}
+    @media (max-width:1120px){
+    .portada{grid-template-columns:minmax(0,1fr);gap:36px}.pie{max-width:680px;margin:0 auto}
+    .row{grid-template-columns:64px minmax(0,1fr);gap:12px 20px}.row>p,.row>a{grid-column:2}
     }
-    .promo .shell { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; padding-block: 10px; text-align: center; }
-    .promo a { text-decoration: underline; text-underline-offset: 3px; font-weight: 900; }
+    @media (max-width:720px){
+    .portada{padding-block:28px 48px;gap:28px}
+    .pie{gap:6px}.pie .line{display:none}
+    .pie .cont{width:112px}.pie .mark{width:50px;height:50px}.pie .name{font-size:19px;margin-top:6px}.pie .tag{font-size:12px;margin-top:2px}
+    .q1{padding:0 20px 32px 0}.q2{padding:0 0 32px 20px}.q3{padding:26px 14px 0 0}.q4{padding:26px 0 0 14px}
+    .pie .hub{width:60px;height:60px;margin:-30px 0 0 -30px;box-shadow:0 0 0 6px #020814}
+    .row{grid-template-columns:52px minmax(0,1fr);gap:10px 16px;padding:24px 0}
+    }
+    @media (prefers-reduced-motion:reduce){.q{transition:none}.q:hover,.q:focus-visible{transform:none}}
+    .plataformas{background:var(--deep-1);padding-block:64px 40px}
+    .plataformas h2{margin-bottom:32px;font-size:clamp(27px,3vw,38px);font-weight:900;letter-spacing:-.02em}
+    .row{scroll-margin-top:84px}
+    .row>img{width:100%;aspect-ratio:1/1;object-fit:contain}
+    .row h3{font-size:23px;font-weight:900;line-height:1.2}
+    .row h3+span{font-size:14px;font-weight:700;color:var(--gold-light)}
+    .row p{font-size:17px;color:var(--muted)}
+    .row .btn{padding:0 12px}
+    .row .btn-line{border-color:var(--gold);color:var(--gold-light)}
+    .on-white{background:#fff;border-radius:14px;padding:5px}
+    .insight-title{font-size:clamp(32px,4vw,50px);font-weight:900;letter-spacing:-.025em}
+    .insight-title .accent{color:var(--gold-light)}
 
     /* ---------- encabezado ---------- */
     body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--deep-0); }
@@ -307,13 +330,6 @@ INICIO DE ARCHIVO
 </head>
 
 <body>
-  <div class="promo" id="promo" data-hasta="2026-12-31">
-    <div class="shell">
-      <span>Diagnóstico Digital de Cierre 2026 <strong>sin costo</strong>, disponible hasta el 31 de diciembre.</span>
-      <a href="https://insight.jvsys.com.mx/?utm_source=jvsys.com.mx&amp;utm_medium=web&amp;utm_campaign=cierre2026" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_insight_diagnostico" data-jvsys-product="insight" data-jvsys-location="promo_bar">Solicitar mi diagnóstico</a>
-    </div>
-  </div>
-
   <header class="topbar">
     <div class="shell nav">
       <a class="brand" href="#inicio" aria-label="JVSys, inicio">
@@ -321,27 +337,73 @@ INICIO DE ARCHIVO
         <b>JVSys</b>
       </a>
       <nav class="menu" aria-label="Principal">
-        <a href="#insight">Insight</a>
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#nexopay">NexoPay</a>
-        <a href="#preguntas">Preguntas</a>
+        <a href="#vigia">VIGIA</a>
+        <a href="#p-insight">Insight</a>
+        <a href="#numax">NUMAX</a>
+        <a href="#p-nexopay">NexoPay</a>
       </nav>
-      <a class="btn btn-gold btn-sm" href="https://insight.jvsys.com.mx/?utm_source=jvsys.com.mx&amp;utm_medium=web&amp;utm_campaign=cierre2026" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_insight_diagnostico" data-jvsys-product="insight" data-jvsys-location="topbar">Diagnóstico gratis</a>
+      <a class="btn btn-gold btn-sm" href="https://wa.me/522221144015?text=Hola%20JVSys.%0A%0AQuiero%20informaci%C3%B3n%20de%20sus%20plataformas.%0AGracias." target="_blank" rel="noopener noreferrer" data-jvsys-event="click_whatsapp_general" data-jvsys-product="general" data-jvsys-location="topbar">WhatsApp</a>
     </div>
   </header>
 
   <main id="inicio">
+    <section class="portada-fondo">
+      <div class="shell portada">
+      <div>
+        <h1>Tecnología clara para <span class="accent">tu familia</span> y <span class="accent">tu negocio</span></h1>
+        <p class="lead">Cuatro plataformas de JVSys. Toca una parte del círculo para conocerla.</p>
+      </div>
+      <nav class="pie" aria-label="Plataformas de JVSys">
+<a class="q q1" href="#vigia" style="background:#1f5488;color:#ffffff"><span class="cont"><img class="mark" src="img/vigia.png" alt=""><span class="name">VIGIA</span><span class="tag" style="color:#ffdc94">En prueba piloto</span><span class="line">Prepara a tu familia<br>para una emergencia.</span></span></a>
+<a class="q q2" href="#p-insight" style="background:#ffffff;color:#0b1f3a"><span class="cont"><img class="mark" src="img/insight.png" alt=""><span class="name">Insight</span><span class="tag" style="color:#1f5488">Disponible hoy</span><span class="line">Descubre qué corregir<br>en tu negocio digital.</span></span></a>
+<a class="q q3" href="#numax" style="background:#d9a441;color:#020814"><span class="cont"><img class="mark" src="img/numax.png" alt=""><span class="name">NUMAX</span><span class="tag">Solo mayores de 18 años</span><span class="line">Estadística clara del Melate.<br>No garantiza premios.</span></span></a>
+<a class="q q4" href="#p-nexopay" style="background:#0d1b30;color:#f7f9fc"><span class="cont"><img class="mark" src="img/nexopay.png" alt=""><span class="name">NexoPay</span><span class="tag" style="color:#f3c35f">Próximamente 2027</span><span class="line">Cobra con tarjeta, OXXO y SPEI en un solo lugar.</span></span></a>
+<img class="hub" src="img/jvsys.png" alt="JVSys">
+</nav>
+      </div>
+    </section>
+
+    <section class="plataformas">
+      <div class="shell">
+        <h2>Qué hace cada una</h2>
+        <article class="row" id="vigia">
+          <img src="img/vigia.png" alt="">
+          <div><h3>VIGIA</h3><span>En prueba piloto</span></div>
+          <p>Reúne alertas, tu plan familiar y tus contactos en una sola app, para prepararte antes de una emergencia y comunicarte rápido con los tuyos.</p>
+          <a class="btn btn-line" href="/vigia" data-jvsys-event="click_vigia" data-jvsys-product="vigia" data-jvsys-location="plataformas">Conocer VIGIA</a>
+        </article>
+        <article class="row" id="p-insight">
+          <img src="img/insight.png" alt="" class="on-white">
+          <div><h3>Insight</h3><span>Disponible hoy</span></div>
+          <p>Revisa tu sitio web, tu correo y tu marca, y te dice en lenguaje simple qué corregir primero.</p>
+          <a class="btn btn-gold" href="https://insight.jvsys.com.mx/?utm_source=jvsys.com.mx&amp;utm_medium=web&amp;utm_campaign=portada2027" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_insight_diagnostico" data-jvsys-product="insight" data-jvsys-location="plataformas">Pedir diagnóstico</a>
+        </article>
+        <article class="row" id="numax">
+          <img src="img/numax.png" alt="">
+          <div><h3>NUMAX</h3><span>Solo mayores de 18 años</span></div>
+          <p>Muestra la estadística del Melate de forma clara y transparente. No garantiza premios.</p>
+          <a class="btn btn-line" href="https://numax.jvsys.com.mx/" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_numax" data-jvsys-product="numax" data-jvsys-location="plataformas">Conocer NUMAX</a>
+        </article>
+        <article class="row" id="p-nexopay">
+          <img src="img/nexopay.png" alt="">
+          <div><h3>NexoPay</h3><span>Próximamente 2027</span></div>
+          <p>Permitirá que tu negocio cobre con tarjeta, OXXO y SPEI, y tenga el respaldo de cada pago en un solo lugar.</p>
+          <a class="btn btn-line" href="https://wa.me/522221144015?text=Hola%20JVSys.%0A%0AQuiero%20que%20me%20avisen%20cuando%20NexoPay%20est%C3%A9%20disponible.%0AGracias." target="_blank" rel="noopener noreferrer" data-jvsys-event="click_whatsapp_nexopay" data-jvsys-product="nexopay" data-jvsys-location="plataformas">Quiero que me avisen</a>
+        </article>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="shell hero-grid">
         <div>
           <div class="eyebrow"><span class="product">Insight</span><span class="by">Powered by<b>JVSys</b></span></div>
-          <h1>Cierra 2026 sabiendo <span class="accent">qué corregir</span> en tu negocio digital.</h1>
+          <h2 class="insight-title">Empieza el año sabiendo <span class="accent">qué corregir</span> en tu negocio digital.</h2>
           <p class="lead">
             Insight revisa tu sitio web, tu correo y tu marca, y te dice en lenguaje simple
-            qué corregir primero, antes de invertir en 2027.
+            qué corregir primero, antes de invertir más.
           </p>
           <div class="actions">
-            <a class="btn btn-gold" href="https://insight.jvsys.com.mx/?utm_source=jvsys.com.mx&amp;utm_medium=web&amp;utm_campaign=cierre2026" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_insight_diagnostico" data-jvsys-product="insight" data-jvsys-location="hero">Solicita tu diagnóstico gratis</a>
+            <a class="btn btn-gold" href="https://insight.jvsys.com.mx/?utm_source=jvsys.com.mx&amp;utm_medium=web&amp;utm_campaign=portada2027" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_insight_diagnostico" data-jvsys-product="insight" data-jvsys-location="hero">Solicita tu diagnóstico gratis</a>
             <a class="btn btn-ghost" href="#insight">Ver qué revisa</a>
           </div>
           <ul class="assurances">
@@ -354,7 +416,7 @@ INICIO DE ARCHIVO
         <aside class="report" aria-label="Ejemplo de resultado de Insight">
           <div class="report-head">
             <div>
-              <small>Diagnóstico de cierre 2026</small>
+              <small>Diagnóstico digital</small>
               <strong>tunegocio.com.mx</strong>
             </div>
             <span class="sample-tag">Ejemplo</span>
@@ -369,7 +431,7 @@ INICIO DE ARCHIVO
             <li class="finding"><span class="pill warn">Revisar</span><div><b>Tu sitio tarda 6 segundos en abrir en celular</b>Muchos visitantes se van antes de verlo.</div></li>
             <li class="finding"><span class="pill ok">Bien</span><div><b>Tu certificado de seguridad está vigente</b>El candado aparece en el navegador.</div></li>
           </ul>
-          <div class="priority"><b>Prioridad para enero:</b> proteger tu correo y tu dominio.</div>
+          <div class="priority"><b>Tu prioridad:</b> proteger tu correo y tu dominio.</div>
         </aside>
       </div>
     </section>
@@ -377,7 +439,7 @@ INICIO DE ARCHIVO
     <section class="section section-alt">
       <div class="shell">
         <div class="section-title">
-          <h2>¿Vas a invertir en web, redes o publicidad en 2027 sin saber qué está fallando?</h2>
+          <h2>¿Vas a invertir en web, redes o publicidad sin saber qué está fallando?</h2>
           <p>
             Muchos negocios pagan campañas mientras su sitio carga lento, sus correos llegan a spam
             o alguien registra un dominio parecido al suyo. Es dinero que se pierde sin que nadie lo note.
@@ -421,13 +483,13 @@ INICIO DE ARCHIVO
     <section class="section section-alt" id="como-funciona">
       <div class="shell">
         <div class="section-title">
-          <h2>Cómo funciona el diagnóstico de cierre</h2>
+          <h2>Cómo funciona el diagnóstico</h2>
           <p>Toma unos minutos y no necesitas saber de tecnología.</p>
         </div>
         <ol class="steps">
           <li><h3>Confirma tu correo</h3><p>Entra a Insight y escribe tu correo. Te enviamos un código para confirmar que eres tú.</p></li>
           <li><h3>Cuéntanos de tu negocio</h3><p>Nombre, sitio web y ciudad. Si quieres, también tus competidores.</p></li>
-          <li><h3>Recibe tus hallazgos</h3><p>Lo más importante que encontramos, explicado en lenguaje simple, y tu prioridad para enero.</p></li>
+          <li><h3>Recibe tus hallazgos</h3><p>Lo más importante que encontramos, explicado en lenguaje simple, y tu prioridad.</p></li>
           <li><h3>Platiquemos 15 minutos</h3><p><span class="opt">Opcional.</span> Si quieres, te explicamos por WhatsApp cómo resolverlo.</p></li>
         </ol>
       </div>
@@ -444,7 +506,7 @@ INICIO DE ARCHIVO
             <ul>
               <li>Resumen de tu presencia digital</li>
               <li>Señales detectadas en tu sitio, correo y marca</li>
-              <li>Tu primer punto de atención para enero</li>
+              <li>Tu primer punto de atención</li>
             </ul>
           </div>
           <div class="scope out">
@@ -495,7 +557,7 @@ INICIO DE ARCHIVO
         <div class="faq">
           <details>
             <summary>¿De verdad es gratis?</summary>
-            <p>Sí. El diagnóstico de cierre no tiene costo y no te pedimos tarjeta.</p>
+            <p>Sí. El diagnóstico no tiene costo y no te pedimos tarjeta.</p>
           </details>
           <details>
             <summary>¿Qué datos necesitan?</summary>
@@ -504,10 +566,6 @@ INICIO DE ARCHIVO
           <details>
             <summary>¿Van a tocar o modificar mi sitio web?</summary>
             <p>No. Insight solo revisa información pública, la misma que ve cualquier persona que visita tu sitio.</p>
-          </details>
-          <details>
-            <summary>¿Hasta cuándo puedo pedirlo?</summary>
-            <p>El diagnóstico de cierre 2026 está disponible hasta el 31 de diciembre.</p>
           </details>
           <details>
             <summary>¿Y después del diagnóstico?</summary>
@@ -521,9 +579,9 @@ INICIO DE ARCHIVO
       <div class="shell">
         <div class="close">
           <h2>Empieza 2027 con un plan claro.</h2>
-          <p>Pide tu diagnóstico de cierre antes del 31 de diciembre y entra al año sabiendo qué corregir primero.</p>
+          <p>Pide tu diagnóstico y sabrás qué corregir primero.</p>
           <div class="actions">
-            <a class="btn btn-gold" href="https://insight.jvsys.com.mx/?utm_source=jvsys.com.mx&amp;utm_medium=web&amp;utm_campaign=cierre2026" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_insight_diagnostico" data-jvsys-product="insight" data-jvsys-location="close">Solicita tu diagnóstico gratis</a>
+            <a class="btn btn-gold" href="https://insight.jvsys.com.mx/?utm_source=jvsys.com.mx&amp;utm_medium=web&amp;utm_campaign=portada2027" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_insight_diagnostico" data-jvsys-product="insight" data-jvsys-location="close">Solicita tu diagnóstico gratis</a>
           </div>
           <p class="phone">¿Prefieres escribirnos? WhatsApp <b>222 114 4015</b></p>
         </div>
@@ -531,7 +589,7 @@ INICIO DE ARCHIVO
     </section>
   </main>
 
-  <a class="wa-float" href="https://wa.me/522221144015?text=Hola%20JVSys.%0A%0AQuiero%20informaci%C3%B3n%20sobre%20el%20diagn%C3%B3stico%20de%20cierre%202026.%0AGracias." target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" data-jvsys-event="click_whatsapp_insight" data-jvsys-product="insight" data-jvsys-location="floating_button">
+  <a class="wa-float" href="https://wa.me/522221144015?text=Hola%20JVSys.%0A%0AQuiero%20informaci%C3%B3n%20de%20sus%20plataformas.%0AGracias." target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" data-jvsys-event="click_whatsapp_general" data-jvsys-product="general" data-jvsys-location="floating_button">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2c.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
     <span>WhatsApp</span>
   </a>
@@ -545,8 +603,10 @@ INICIO DE ARCHIVO
       </div>
       <div>
         <h3>Productos</h3>
-        <a href="#insight">Insight</a>
-        <a href="#nexopay">NexoPay · 2027</a>
+        <a href="#vigia">VIGIA</a>
+        <a href="#p-insight">Insight</a>
+        <a href="#numax">NUMAX</a>
+        <a href="#p-nexopay">NexoPay · 2027</a>
       </div>
       <div>
         <h3>Contacto</h3>
@@ -554,7 +614,7 @@ INICIO DE ARCHIVO
         <a href="https://web-production-d14f76.up.railway.app/" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_portal_clientes" data-jvsys-product="condoadmin" data-jvsys-location="footer">Acceso para clientes actuales</a>
       </div>
     </div>
-    <div class="shell footer-bottom">© 2026 JVSys. Todos los derechos reservados.</div>
+    <div class="shell footer-bottom">© 2027 JVSys. Todos los derechos reservados.</div>
   </footer>
 
   <script>
@@ -563,13 +623,6 @@ INICIO DE ARCHIVO
       Registra clics comerciales en GA4. No captura nombres, correos, teléfonos ni datos sensibles.
     */
     document.addEventListener('DOMContentLoaded', function () {
-      // La barra de campaña se oculta sola después de su fecha límite.
-      var promo = document.getElementById('promo');
-      if (promo) {
-        var hasta = new Date(promo.getAttribute('data-hasta') + 'T23:59:59-06:00');
-        if (new Date() > hasta) { promo.hidden = true; }
-      }
-
       document.querySelectorAll('[data-jvsys-event]').forEach(function (element) {
         element.addEventListener('click', function () {
           var eventName = element.getAttribute('data-jvsys-event') || 'click_jvsys_unknown';
@@ -578,7 +631,7 @@ INICIO DE ARCHIVO
             jvsys_location: element.getAttribute('data-jvsys-location') || 'unknown',
             jvsys_page: window.location.pathname || '/',
             jvsys_channel: 'website',
-            jvsys_campaign: 'cierre2026'
+            jvsys_campaign: 'portada2027'
           };
           if (typeof gtag === 'function') { gtag('event', eventName, payload); }
         });
@@ -591,6 +644,6 @@ INICIO DE ARCHIVO
 <!--
 FIN DEL ARCHIVO
 ARCHIVO: index.html
-VERSIÓN: v4.0.0
-FECHA: 2026-11-13
+VERSIÓN: v5.0.0
+FECHA: 2026-12-23
 -->
