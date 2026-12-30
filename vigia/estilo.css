@@ -36,3 +36,5 @@ ol b { display: block; }
 .pc { display: none; }
 .pc img { width: 210px; height: 210px; image-rendering: pixelated; }
 @media (min-width: 900px) and (hover: hover) { .pc { display: block; text-align: center; } }
+.codigo { display: block; font-size: 28px; font-weight: 700; letter-spacing: 1px; margin: 4px 0; }
+[hidden] { display: none !important; }

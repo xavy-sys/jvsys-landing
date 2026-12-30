@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Tu invitación a VIGIA</title>
+<meta name="description" content="Te invitan a un círculo familiar en VIGIA, para saber si todos están bien.">
+<meta name="theme-color" content="#10263e">
+<meta property="og:title" content="Tu invitación a VIGIA">
+<meta property="og:description" content="Te invitan a un círculo familiar, para saber si todos están bien.">
+<meta property="og:image" content="https://jvsys.com.mx/vigia/logo.png">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" href="/vigia/icono.png">
+<link rel="stylesheet" href="/vigia/estilo.css">
+</head>
+<body>
+<main>
+  <header class="marca">
+    <img src="/vigia/logo.png" alt="Logo de VIGIA, por JVSys" width="98" height="119">
+    <div>
+      <h1>Te invitan a un círculo familiar en VIGIA</h1>
+      <p>Para que la familia sepa si todos están bien.</p>
+    </div>
+  </header>
+
+  <div class="caja azul" id="iphone" hidden><b>Tu celular es iPhone</b>Todavía no hay VIGIA para iPhone. Avísale a quien te invitó.</div>
+  <div class="caja pc"><b>Abre esta liga en tu celular Android</b>VIGIA se usa en el celular.</div>
+
+  <h2>1. Primero, instálala</h2>
+  <a class="boton" href="https://github.com/xavy-sys/jvsys-landing/releases/latest/download/VIGIA.apk">Instalar VIGIA</a>
+  <p>Cuando termine la descarga, toca el aviso “Descarga completa” y luego “Instalar”.</p>
+  <div class="caja"><b>Tu celular te va a advertir</b>Es normal: VIGIA todavía no está en la tienda de Google. Acepta que Google la revise. Si dice que es dañina, no sigas y avísale a quien te invitó.</div>
+  <a class="boton borde" href="/vigia#instalar" target="_blank" rel="noopener">Ver cómo se instala</a>
+
+  <h2>2. Cuando termine, regresa aquí</h2>
+  <a class="boton borde" id="abrir" href="#">Ya la instalé: abrir mi invitación</a>
+  <p>VIGIA te pide aceptar los términos, crear tu cuenta y confirmar tu correo en este mismo celular.</p>
+
+  <div class="caja azul" id="con-codigo" hidden><b>Si no abre, escribe este código</b><span class="codigo" id="codigo"></span>En VIGIA, toca “Tengo un código de invitación”. Vence a las 72 horas y sirve para una persona.</div>
+  <div class="caja oro" id="sin-codigo" hidden><b>A esta liga le falta el código</b>Pídele a tu familiar que te mande la invitación completa otra vez.</div>
+
+  <h2>Antes de usarla</h2>
+  <p>VIGIA no es un servicio de emergencia y no sustituye a Protección Civil. Ante un peligro, llama al 911.</p>
+  <p><a href="/vigia#segura" target="_blank" rel="noopener">¿Es segura?</a> · <a href="/vigia/terminos" target="_blank" rel="noopener">Términos y aviso de privacidad</a></p>
+  <p class="nota">Dudas: <a href="mailto:vigiajvsys@gmail.com">vigiajvsys@gmail.com</a></p>
+</main>
+<script>
+  // El código va después de "#": se queda en este celular, no llega al servidor.
+  function leer() {
+    var m = /^#([A-Za-z0-9]{5})-?([A-Za-z0-9]{5})$/.exec(location.hash);
+    var abrir = document.getElementById('abrir');
+    document.getElementById('con-codigo').hidden = !m;
+    document.getElementById('sin-codigo').hidden = !!m;
+    abrir.hidden = !m;
+    if (!m) return;
+    var codigo = (m[1] + '-' + m[2]).toUpperCase();
+    document.getElementById('codigo').textContent = codigo;
+    abrir.href = 'intent://invitacion/' + codigo + '#Intent;scheme=mx.jvsys.vigia;package=mx.jvsys.vigia;end';
+  }
+  leer();
+  addEventListener('hashchange', leer);
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.getElementById('iphone').hidden = false;
+</script>
+</body>
+</html>
