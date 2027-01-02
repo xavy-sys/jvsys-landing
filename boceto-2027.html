@@ -27,6 +27,12 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 if(/^(www\.)?jvsys\.com\.mx$/.test(location.hostname)){var ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id=G-PM370DBFWH';document.head.appendChild(ga);gtag('js',new Date());gtag('config','G-PM370DBFWH');}
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="preload" as="image" href="img/jvsys-640.png" />
+<link rel="preload" as="image" href="Logo_Insight.webp" />
+<link rel="preload" as="image" href="Logo_NexoPay.png" />
+<link rel="preload" as="image" href="vigia/logo.png" />
+<link rel="preload" as="image" href="img/numax.png" />
+<link rel="preload" as="fetch" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/files/inter-latin-800-normal.woff" />
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" />
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js" />
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/TTFLoader.js" />
@@ -50,7 +56,7 @@ img{display:block;max-width:100%}
 h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:700}
 :focus-visible{outline:2px solid var(--gold-l);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px))}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:4px;font:700 16px/1 var(--font);white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:4px;font:700 16px/1 var(--font);white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background .2s}
 .btn-gold{background:var(--gold-l);color:var(--navy)}
 .btn-gold:hover{background:var(--gold)}
 .btn-line{border-color:rgba(247,249,252,.5);background:rgba(6,22,43,.55);color:var(--white)}
@@ -79,7 +85,15 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
 .links a,.links button{border:0;cursor:pointer;font-family:inherit;line-height:1.5;font-size:15px;font-weight:600;color:var(--white);background:rgba(6,22,43,.82);padding:10px 16px;border-radius:4px;white-space:nowrap}
 .links button[aria-pressed=true]{background:var(--gold-l);color:var(--navy)}
 .carga{display:none}
-.is3d:not(.listo) .carga{display:grid;place-items:center;position:absolute;inset:0 0 30%;pointer-events:none;font-size:20px;font-weight:600;color:var(--gold-l)}
+.is3d:not(.listo) .carga{display:grid;justify-items:center;gap:18px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:260px;pointer-events:none;text-align:center;font-weight:600;color:var(--white)}
+.carga .aro{position:relative;width:132px;height:132px}
+.carga .aro img{position:absolute;inset:12px;width:108px;height:108px;border-radius:50%}
+.carga .aro::before{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid rgba(217,164,65,.25);border-top-color:var(--gold-l);animation:aro 1s linear infinite;will-change:transform}
+@keyframes aro{to{transform:rotate(360deg)}}
+.carga .pista{width:100%;height:5px;border-radius:3px;background:rgba(197,215,233,.2);overflow:hidden}
+.carga .pista i{display:block;height:100%;background:var(--gold-l);transform:scaleX(.08);transform-origin:0 50%;transition:transform .5s ease-out}
+.carga small{font-size:14px;font-weight:500;color:var(--mist);min-height:20px}
+@media(min-width:861px){.carga{margin-left:12vw}}
 .is3d:not(.listo) .cap:not(.c0),.is3d:not(.listo) .stops{display:none}
 .links a:hover{color:var(--gold-l)}
 
@@ -120,6 +134,23 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
 .stops button[aria-current=true]{color:var(--gold-l)}
 .stops button[aria-current=true]::after{width:36px;background:var(--gold-l)}
 
+.baja{display:none}
+.is3d.listo .baja{display:flex;align-items:center;gap:10px;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;padding:11px 18px;border-radius:6px;background:rgba(6,22,43,.86);font-weight:600;font-size:15px;color:var(--gold-l);transition:opacity .3s}
+.baja svg{animation:baja 1.5s ease-in-out infinite}
+@keyframes baja{50%{transform:translateY(5px)}}
+.cap .entrar{font-size:18px;padding-inline:28px}
+.directo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:16px;font-size:15px;color:var(--mist)}
+.directo span{flex-basis:100%}
+.directo button{min-height:36px;padding:0;background:none;border:0;cursor:pointer;color:var(--white);font:600 15px/1 var(--font);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.directo button:hover{color:var(--gold-l)}
+/* pantallas bajas (portátiles con zoom) */
+@media(min-width:861px) and (max-height:640px){
+  .is3d .cap{padding:20px 24px}.is3d .c0{width:376px}
+  .is3d .cap h1{font-size:30px}.is3d .cap h2{font-size:38px}.is3d .cap p{font-size:16px;margin-top:10px}
+  .is3d .cap .acts{margin-top:16px}.cap ul{margin-top:12px}.cap li{padding:8px 0}
+  .stops button{min-height:26px}
+}
+
 /* plataformas */
 .plat{background:linear-gradient(180deg,var(--deep),var(--navy));color:var(--white);padding-block:96px}
 .plat h2{font-size:clamp(34px,4.4vw,60px);max-width:14em}
@@ -150,7 +181,8 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
   .slogan span::after{bottom:-5px;height:2px}
   .meta{font-size:12.5px;gap:5px}.meta svg{width:14px;height:14px}.place{justify-self:auto}
   .links a:not(:last-child){display:none}
-  .is3d .c0 .acts{display:grid;grid-template-columns:1.3fr 1fr .6fr;gap:8px}.c0 .acts .btn{padding:0 8px}
+  .carga{top:31%!important;gap:12px!important}
+  .c0 .acts .btn{width:100%}.is3d.listo .baja{display:none}
   .nav .wrap{padding:12px 14px;gap:8px}
   .links a,.links button{font-size:13px;padding:10px 10px}
   .brand{font-size:17px;gap:8px;padding-right:10px}.brand img{width:38px;height:38px}
@@ -162,7 +194,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
   .plat{padding-block:64px}
   .item{grid-template-columns:minmax(0,1fr);gap:16px}
 }
-@media(prefers-reduced-motion:reduce){.slogan span,.slogan span::after,.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.slogan span,.slogan span::after,.btn{transition:none}.baja svg{animation:none}.carga .aro::before{animation-duration:4s}}
 </style>
 </head>
 <body>
@@ -178,7 +210,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="JVSys, inicio"><img src="android-chrome-192x192.png" alt="" width="44" height="44"><b>JVSys</b></a>
     <nav class="links" aria-label="Principal">
-      <a href="#plataformas">Ver sin recorrido</a>
+      <a href="#plataformas">Ver productos</a>
       <a href="https://wa.me/522221144015" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_whatsapp_general" data-jvsys-product="general" data-jvsys-location="menu">WhatsApp</a>
     </nav>
   </div>
@@ -191,32 +223,36 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
 
       <section class="cap c0" data-stop="0">
         <h1>¿Qué necesita tu empresa?</h1>
-        <p>Desarrollamos sistemas web, aplicaciones y soluciones con inteligencia artificial. Elige por dónde empezar o baja para recorrer la tienda.</p>
-        <div class="acts"><button class="btn btn-gold" type="button" data-go="2">Un sistema</button><button class="btn btn-gold" type="button" data-go="3">Una app</button><button class="btn btn-gold" type="button" data-go="4">iA</button></div>
+        <p>Desarrollamos sistemas web, aplicaciones y soluciones con inteligencia artificial. Entra y recorre nuestra tienda.</p>
+        <div class="acts"><button class="btn btn-gold entrar" type="button" data-go="2">Entrar a la tienda <span aria-hidden="true">→</span></button></div>
+        <div class="directo"><span>O ve directo a</span><button type="button" data-go="2">Sistemas</button><button type="button" data-go="3">App’s</button><button type="button" data-go="4">iA</button><button type="button" data-go="5">NexoPay</button></div>
       </section>
 
       <section class="cap c1" data-stop="2">
         <h2>Sistemas</h2>
         <p>Plataformas web para entender tu negocio, cobrar y decidir con información clara.</p>
         <ul><li>Insight <span>Disponible hoy</span></li><li>NexoPay <span>Próximamente</span></li></ul>
+        <div class="acts"><button class="btn btn-line" type="button" data-go="3">Siguiente: App’s <span aria-hidden="true">→</span></button></div>
       </section>
 
       <section class="cap c2" data-stop="3">
         <h2>App’s</h2>
         <p>Aplicaciones que la gente entiende desde la primera vez que las abre.</p>
         <ul><li>VIGIA <span>En prueba piloto</span></li><li>NUMAX <span>Solo mayores de 18 años</span></li></ul>
+        <div class="acts"><button class="btn btn-line" type="button" data-go="4">Siguiente: iA <span aria-hidden="true">→</span></button></div>
       </section>
 
       <section class="cap c3" data-stop="4">
         <h2>iA</h2>
         <p>Desarrollamos con inteligencia artificial para avanzar más rápido. Una persona revisa el resultado antes de entregarlo.</p>
+        <div class="acts"><button class="btn btn-line" type="button" data-go="5">Siguiente: NexoPay <span aria-hidden="true">→</span></button></div>
       </section>
 
       <section class="cap c5" data-stop="5">
         <h2 class="nexo"><span>NexoPay</span></h2>
         <p>Tu negocio podrá cobrar con tarjeta, OXXO y SPEI, y tener el respaldo de cada pago en un solo lugar.</p>
         <ul><li>Plataforma de cobro <span>Próximamente</span></li></ul>
-        <div class="acts"><a class="btn btn-gold" href="https://wa.me/522221144015?text=Hola%20JVSys.%0A%0AQuiero%20que%20me%20avisen%20cuando%20NexoPay%20est%C3%A9%20disponible." target="_blank" rel="noopener noreferrer" data-jvsys-event="click_whatsapp_nexopay" data-jvsys-product="nexopay" data-jvsys-location="recorrido">Quiero que me avisen</a></div>
+        <div class="acts"><a class="btn btn-gold" href="https://wa.me/522221144015?text=Hola%20JVSys.%0A%0AQuiero%20que%20me%20avisen%20cuando%20NexoPay%20est%C3%A9%20disponible." target="_blank" rel="noopener noreferrer" data-jvsys-event="click_whatsapp_nexopay" data-jvsys-product="nexopay" data-jvsys-location="recorrido">Quiero que me avisen</a><button class="btn btn-line" type="button" data-go="6">Siguiente: Contacto <span aria-hidden="true">→</span></button></div>
       </section>
 
       <section class="cap c4" data-stop="6">
@@ -228,7 +264,8 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
         </div>
       </section>
 
-      <p class="carga" id="carga" role="status">Abriendo la tienda…</p>
+      <p class="baja" id="baja" aria-hidden="true">Baja para recorrer<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v15M5 12l7 7 7-7"/></svg></p>
+      <div class="carga" id="carga"><div class="aro"><img src="android-chrome-192x192.png" alt=""></div><div class="pista"><i id="avance"></i></div><div role="status"><span>Abriendo la tienda…</span><br><small id="espera"></small></div></div>
       <div class="stops" id="stops" role="group" aria-label="Partes del recorrido">
         <button type="button" data-go="0">Entrada</button>
         <button type="button" data-go="2">Sistemas</button>
@@ -285,12 +322,15 @@ const root=document.documentElement;
 if(root.classList.contains('is3d')) iniciar().catch(e=>{console.error(e);root.classList.remove('is3d');});
 
 async function iniciar(){
-  const THREE=await import('three');
+  const avance=document.getElementById('avance'),paso=async v=>{avance.style.transform=`scaleX(${v})`;await new Promise(r=>setTimeout(r,20));};
+  const aviso=setTimeout(()=>{document.getElementById('espera').textContent='Tu conexión va un poco lenta. Ya casi abrimos.';},7000);
+  const rendirse=setTimeout(()=>root.classList.remove('is3d'),30000); // si no abre en 30 s, se muestra la página sin tienda
+  const THREE=await import('three');await paso(.3);
   const [{RoomEnvironment},{TTFLoader},{Font},{TextGeometry},{RoundedBoxGeometry}]=await Promise.all([
     import('three/addons/environments/RoomEnvironment.js'),import('three/addons/loaders/TTFLoader.js'),import('three/addons/loaders/FontLoader.js'),import('three/addons/geometries/TextGeometry.js'),
     import('three/addons/geometries/RoundedBoxGeometry.js')]);
   const font=new Font(await new TTFLoader().loadAsync('https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/files/inter-latin-800-normal.woff'));
-  await document.fonts.ready;
+  await document.fonts.ready;await paso(.6);
 
   const canvas=document.getElementById('escena'),movil=innerWidth<861,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const R=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
@@ -325,7 +365,7 @@ async function iniciar(){
     vidrio:new THREE.MeshStandardMaterial({color:0xbfd6ee,metalness:.2,roughness:.03,transparent:true,opacity:.2,envMapIntensity:2,depthWrite:false}),
     marfil:std({color:0xf7f9fc,roughness:.35})
   };
-  const imgs={};await Promise.all(Object.entries({jvsys:'Logo_JVsys.png',insight:'Logo_Insight.webp',nexopay:'Logo_NexoPay.png',vigia:'vigia/logo.png',numax:'img/numax.png'}).map(([n,u])=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;imgs[n]=i;})));
+  const imgs={};await Promise.all(Object.entries({jvsys:'img/jvsys-640.png',insight:'Logo_Insight.webp',nexopay:'Logo_NexoPay.png',vigia:'vigia/logo.png',numax:'img/numax.png'}).map(([n,u])=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;imgs[n]=i;})));
   const centra=(x,i,cx,cy,l)=>{if(!i.naturalWidth)return;const e=l/Math.max(i.naturalWidth,i.naturalHeight);x.drawImage(i,cx-i.naturalWidth*e/2,cy-i.naturalHeight*e/2,i.naturalWidth*e,i.naturalHeight*e);};
   const pant=t=>new THREE.MeshBasicMaterial({map:t,toneMapped:false});
   const letrero=(txt,o={})=>lienzo(1024,o.h||200,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle=o.c||'#f3c35f';x.font=`${o.p||700} ${o.t||96}px Inter, Arial`;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2);});
@@ -352,6 +392,7 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
   const TG=(t,s,d)=>{const g=new TextGeometry(t,{font,size:s,height:d,curveSegments:8,bevelEnabled:true,bevelThickness:s*.035,bevelSize:s*.02,bevelSegments:3});g.computeBoundingBox();const b=g.boundingBox;g.translate(-(b.max.x+b.min.x)/2,-b.min.y,0);return g;};
 
   /* ---------- construcción (se hace dos veces: la real y su reflejo en el piso) ---------- */
+  const FIESTA=new Date()<new Date('2027-02-01T00:00:00-06:00');
   const mundos=[];
   function construir(){
     const g=new THREE.Group(),m={g,puertas:[],gira:[],orbe:null,anillos:[]};
@@ -393,8 +434,9 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
     caja(18.2,4.3,.3,0,6.95,-.15,M.navy);caja(5.78,.28,.55,0,4.7,0,M.oro);
     caja(18,.1,.12,0,8.5,.06,M.oro);caja(5.2,.07,.9,0,4.53,.35,M.calida);
     const halo=new THREE.Mesh(new THREE.PlaneGeometry(11,4.4),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,map:lienzo(256,128,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);x.save();x.scale(2,1);const q=x.createRadialGradient(64,64,4,64,64,62);q.addColorStop(0,'#4a2f0e');q.addColorStop(1,'#000');x.fillStyle=q;x.fillRect(0,0,128,128);x.restore();})}));halo.position.set(0,7.1,.03);g.add(halo);
-    medalla(1.22,0,7.1,.2);
-    const l=plano(5.400,1.055,0,5.480,.06,new THREE.MeshBasicMaterial({map:letrero('Sistemas, App’s & iA',{t:92}),transparent:true}));
+    if(FIESTA)medalla(.98,0,7.36,.2);else medalla(1.22,0,7.1,.2); /* deja libre la tilde de la Ñ */
+    /* espectacular de año nuevo: se quita solo el 1 de febrero de 2027 y vuelve el slogan */
+    if(FIESTA)texto('FELIZ AÑO 2027',.78,.16,0,4.93,.1,M.oroLuz);else plano(5.400,1.055,0,5.480,.06,new THREE.MeshBasicMaterial({map:letrero('Sistemas, App’s & iA',{t:92}),transparent:true}));
 
     /* puertas */
     for(const s of[-1,1]){const p=new THREE.Group();p.position.set(s*1.3,0,-.5);g.add(p);m.puertas.push([p,s]);
@@ -472,9 +514,14 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
     (function ver(o){if(mov.has(o))return;if(o.isMesh&&!o.material.transparent){let q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();for(const k in q.attributes)if(!['position','normal','uv'].includes(k))q.deleteAttribute(k);q.applyMatrix4(o.matrixWorld);if(!porMat.has(o.material))porMat.set(o.material,[]);porMat.get(o.material).push(q);fuera.push(o);}o.children.forEach(ver);})(m.g);
     fuera.forEach(o=>o.parent.remove(o));porMat.forEach((l,mat)=>m.g.add(new THREE.Mesh(mergeGeometries(l),mat)));return m;
   }
-  mundos.push(unir(construir()));
+  await paso(.8);mundos.push(unir(construir()));await paso(.95);
   {const r=unir(construir());r.g.scale.y=-1;mundos.push(r);}
   mundos.forEach(m=>S.add(m.g));
+  /* confeti dorado frente a la fachada, solo en la entrada */
+  let confeti=null;
+  if(FIESTA&&!quieto){const n=movil?90:170,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=(Math.random()-.5)*15;a[i*3+1]=Math.random()*8;a[i*3+2]=.6+Math.random()*7;}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));
+    confeti=new THREE.Points(g,new THREE.PointsMaterial({color:0xf3c35f,size:.075,transparent:true,opacity:.9,depthWrite:false}));confeti.frustumCulled=false;S.add(confeti);}
   const piso=(w,l,z,t,op,ru)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,l),new THREE.MeshStandardMaterial({map:t,roughness:ru,transparent:true,opacity:op,envMapIntensity:.5}));o.rotation.x=-Math.PI/2;o.position.set(0,0,z);S.add(o);};
   piso(20,23,11.5,rep(mPiso,10,11.5),.84,.25);piso(14.4,35,-17.5,rep(mNavyP,7,17),.74,.2);
 
@@ -499,7 +546,7 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
   let listo=false,reloj=0;new ResizeObserver(()=>{medir();if(listo)cuadro(reloj);}).observe(canvas);medir();
 
   /* ---------- recorrido ---------- */
-  const tour=document.getElementById('tour'),caps=[...document.querySelectorAll('.cap')],bot=[...document.querySelectorAll('#stops button')],ULT=ruta.length-1;
+  const tour=document.getElementById('tour'),baja=document.getElementById('baja'),caps=[...document.querySelectorAll('.cap')],bot=[...document.querySelectorAll('#stops button')],ULT=ruta.length-1;
   const alto=()=>tour.offsetHeight-innerHeight;
   const objetivo=()=>Math.min(1,Math.max(0,(scrollY-tour.offsetTop)/alto()))*ULT;
   const suave=t=>t*t*t*(t*(t*6-15)+10);
@@ -511,6 +558,7 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
     caps.forEach(c=>{const d=s-c.dataset.stop,o=Math.max(0,Math.min(1,(.49-Math.abs(d))*9)),centro=!vertical&&innerWidth>860;
       const ty=d*-50,base=c.classList.contains('c4')&&centro?'translate(-50%,':centro&&/c[1235]/.test(c.className)?'translate(0,calc(-50% + 30px + ':'translate(0,';
       c.style.opacity=o;c.style.visibility=o>.02?'visible':'hidden';c.style.transform=base+ty+'px'+(base.includes('calc')?'))':')');});
+    baja.style.opacity=Math.max(0,1-s*5);
     const at=cerca===1?0:cerca;bot.forEach(b=>b.setAttribute('aria-current',+b.dataset.go===at));
     document.querySelector('.nav').style.visibility=scrollY>tour.offsetTop+alto()+40?'hidden':'visible';
     const fuera=scrollY>tour.offsetTop+alto()+innerHeight*.5,sala=!fuera&&cerca>=2&&cerca<=4?cerca-2:-1;
@@ -528,6 +576,7 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
     for(const m of mundos){m.puertas.forEach(([d,l])=>d.position.x=l*(1.3+ab*2.5));
       m.gira.forEach(([f,r,y],n)=>{f.rotation.y=r+Math.sin(k*.7+n)*.14;f.position.y=y+Math.sin(k*.9+n*2)*.05;});
       m.orbe.rotation.y=k*.25;m.anillos.forEach((a,n)=>{a.rotation.x=1.2+n*.5+k*(.2+n*.07);a.rotation.y=n*.9+k*.13;});}
+    if(confeti&&(confeti.visible=s<1)){const a=confeti.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*(.35+(i%7)*.07);if(y<0)y+=8;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(k*1.3+i)*dt*.25);}a.needsUpdate=true;}
     textos();R.render(S,C);
   }
   let visible=true;
@@ -535,6 +584,7 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
   // Calidad automática: si el equipo va lento, baja resolución y brillos para mantener fluido el recorrido.
   let nf=0,t0=0,previo=0,fijo=false; // si bajar calidad no mejora la fluidez, la regresa
   R.setAnimationLoop(t=>{if(!visible){nf=0;return;}cuadro(t);if(!nf++)t0=t;if(nf===32){const ms=(t-t0)/31;nf=0;if(fijo||ms>400)return;if(previo&&ms>previo*.88){nivel--;fijo=true;medir();}else if(ms>30&&nivel<3){previo=ms;nivel++;medir();}else fijo=true;root.dataset.calidad=nivel;cuadro(t);}});
+  clearTimeout(aviso);clearTimeout(rendirse);if(!root.classList.contains('is3d')){R.setAnimationLoop(null);return;}
   cuadro(0);listo=true;root.classList.add('listo');root.dataset.abrio=Math.round(performance.now());
 }
 </script>
