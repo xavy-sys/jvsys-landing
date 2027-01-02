@@ -158,6 +158,12 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
 .stops .flecha:hover{background:var(--gold)}
 .stops .flecha:disabled{background:rgba(197,215,233,.16);color:rgba(197,215,233,.5);cursor:default}
 
+.cap li a,.cap li button{display:flex;flex:1;align-items:baseline;gap:10px;padding:0;background:none;border:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.cap li a span,.cap li button span{margin-left:auto}
+.cap li a::after,.cap li button::after{content:"→";color:var(--gold-l)}
+.cap li a:hover,.cap li button:hover{color:var(--gold-l)}
+.globo{position:fixed;left:0;top:0;z-index:9;padding:9px 14px;border-radius:5px;background:var(--gold-l);color:var(--navy);font-weight:700;font-size:15px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+
 /* plataformas */
 .plat{background:linear-gradient(180deg,var(--deep),var(--navy));color:var(--white);padding-block:96px}
 .plat h2{font-size:clamp(34px,4.4vw,60px);max-width:14em}
@@ -241,14 +247,14 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
       <section class="cap c1" data-stop="2">
         <h2>Sistemas</h2>
         <p>Plataformas web para entender tu negocio, cobrar y decidir con información clara.</p>
-        <ul><li>Insight <span>Disponible hoy</span></li><li>NexoPay <span>Próximamente</span></li></ul>
+        <ul><li><a href="https://insight.jvsys.com.mx/" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_insight_diagnostico" data-jvsys-product="insight" data-jvsys-location="lista_recorrido">Insight <span>Disponible hoy</span></a></li><li><button type="button" data-go="6">NexoPay <span>Próximamente</span></button></li></ul>
         <div class="acts"><button class="btn btn-line" type="button" data-go="3">Siguiente: App’s <span aria-hidden="true">→</span></button></div>
       </section>
 
       <section class="cap c2" data-stop="3">
         <h2>App’s</h2>
         <p>Aplicaciones que la gente entiende desde la primera vez que las abre.</p>
-        <ul><li>VIGIA <span>Gratis para Android</span></li><li>NUMAX <span>Solo mayores de 18 años</span></li></ul>
+        <ul><li><a href="/vigia/" data-jvsys-event="click_vigia" data-jvsys-product="vigia" data-jvsys-location="lista_recorrido">VIGIA <span>Gratis para Android</span></a></li><li><a href="https://numax.jvsys.com.mx/" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_numax" data-jvsys-product="numax" data-jvsys-location="lista_recorrido">NUMAX <span>Solo mayores de 18 años</span></a></li></ul>
         <div class="acts"><button class="btn btn-line" type="button" data-go="4">Siguiente: VIGIA <span aria-hidden="true">→</span></button></div>
       </section>
 
@@ -256,7 +262,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
         <h2>VIGIA</h2>
         <p>Prepara a tu familia antes de una emergencia, y avísense si están bien.</p>
         <ul><li>Para Android <span>Gratis</span></li><li>Versión <span>De prueba</span></li></ul>
-        <div class="acts"><a class="btn btn-gold" href="/vigia/" data-jvsys-event="click_vigia" data-jvsys-product="vigia" data-jvsys-location="recorrido">Descargar gratis</a><button class="btn btn-line" type="button" data-go="5">Siguiente: iA <span aria-hidden="true">→</span></button></div>
+        <div class="acts"><a class="btn btn-gold" data-anuncio="vigia" href="/vigia/" data-jvsys-event="click_vigia" data-jvsys-product="vigia" data-jvsys-location="recorrido">Descargar gratis</a><button class="btn btn-line" type="button" data-go="5">Siguiente: iA <span aria-hidden="true">→</span></button></div>
         <p class="nota">No sustituye al 911 ni a Protección Civil.</p>
       </section>
 
@@ -270,7 +276,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
         <h2 class="nexo"><span>NexoPay</span></h2>
         <p>Tu negocio podrá cobrar con tarjeta, OXXO y SPEI, y tener el respaldo de cada pago en un solo lugar.</p>
         <ul><li>Plataforma de cobro <span>Próximamente</span></li></ul>
-        <div class="acts"><a class="btn btn-gold" href="https://wa.me/522221144015?text=Hola%20JVSys.%0A%0AQuiero%20que%20me%20avisen%20cuando%20NexoPay%20est%C3%A9%20disponible." target="_blank" rel="noopener noreferrer" data-jvsys-event="click_whatsapp_nexopay" data-jvsys-product="nexopay" data-jvsys-location="recorrido">Quiero que me avisen</a><button class="btn btn-line" type="button" data-go="7">Siguiente: Contacto <span aria-hidden="true">→</span></button></div>
+        <div class="acts"><a class="btn btn-gold" data-anuncio="nexopay" href="https://wa.me/522221144015?text=Hola%20JVSys.%0A%0AQuiero%20que%20me%20avisen%20cuando%20NexoPay%20est%C3%A9%20disponible." target="_blank" rel="noopener noreferrer" data-jvsys-event="click_whatsapp_nexopay" data-jvsys-product="nexopay" data-jvsys-location="recorrido">Quiero que me avisen</a><button class="btn btn-line" type="button" data-go="7">Siguiente: Contacto <span aria-hidden="true">→</span></button></div>
       </section>
 
       <section class="cap c4" data-stop="7">
@@ -303,15 +309,16 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
     <div class="wrap">
       <h2>Las plataformas de JVSys</h2>
       <div class="list">
-        <article class="item"><div class="logo insight"></div><div><h3>Insight</h3><small>Disponible hoy</small></div><p>Revisa tu sitio web, tu correo y tu marca, y te dice en lenguaje simple qué corregir primero.</p><a class="btn main" href="https://insight.jvsys.com.mx/" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_insight_diagnostico" data-jvsys-product="insight" data-jvsys-location="plataformas">Pedir diagnóstico</a></article>
+        <article class="item"><div class="logo insight"></div><div><h3>Insight</h3><small>Disponible hoy</small></div><p>Revisa tu sitio web, tu correo y tu marca, y te dice en lenguaje simple qué corregir primero.</p><a class="btn main" href="https://insight.jvsys.com.mx/" data-anuncio="insight" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_insight_diagnostico" data-jvsys-product="insight" data-jvsys-location="plataformas">Pedir diagnóstico</a></article>
         <article class="item"><div class="logo nexopay"></div><div><h3>NexoPay</h3><small>Próximamente</small></div><p>Permitirá que tu negocio cobre con tarjeta, OXXO y SPEI, y tenga el respaldo de cada pago en un solo lugar.</p><a class="btn" href="https://wa.me/522221144015?text=Hola%20JVSys.%0A%0AQuiero%20que%20me%20avisen%20cuando%20NexoPay%20est%C3%A9%20disponible." target="_blank" rel="noopener noreferrer" data-jvsys-event="click_whatsapp_nexopay" data-jvsys-product="nexopay" data-jvsys-location="plataformas">Quiero que me avisen</a></article>
         <article class="item"><div class="logo vigia"></div><div><h3>VIGIA</h3><small>Gratis para Android · versión de prueba</small></div><p>Prepara a tu familia antes de una emergencia: reúne alertas, tu plan familiar y tus contactos.</p><a class="btn main" href="/vigia/" data-jvsys-event="click_vigia" data-jvsys-product="vigia" data-jvsys-location="plataformas">Descargar gratis</a></article>
-        <article class="item"><div class="logo numax"></div><div><h3>NUMAX</h3><small>Solo mayores de 18 años</small></div><p>Muestra la estadística del Melate de forma clara y transparente. No garantiza premios.</p><a class="btn" href="https://numax.jvsys.com.mx/" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_numax" data-jvsys-product="numax" data-jvsys-location="plataformas">Conocer NUMAX</a></article>
+        <article class="item"><div class="logo numax"></div><div><h3>NUMAX</h3><small>Solo mayores de 18 años</small></div><p>Muestra la estadística del Melate de forma clara y transparente. No garantiza premios.</p><a class="btn" href="https://numax.jvsys.com.mx/" data-anuncio="numax" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_numax" data-jvsys-product="numax" data-jvsys-location="plataformas">Conocer NUMAX</a></article>
       </div>
     </div>
   </section>
 </main>
 
+<div class="globo" id="globo" aria-hidden="true"></div>
 <footer class="foot"><div class="wrap"><span>© 2027 JVSys. Todos los derechos reservados.</span><a href="https://web-production-d14f76.up.railway.app/" target="_blank" rel="noopener noreferrer" data-jvsys-event="click_portal_clientes" data-jvsys-product="condoadmin" data-jvsys-location="footer">Acceso para clientes actuales</a></div></footer>
 
 <script>
@@ -363,6 +370,7 @@ h1,h2,h3{text-wrap:balance;line-height:1.08;letter-spacing:-.022em;font-weight:7
   var tour=document.getElementById('tour'),PARADAS=[0,2,3,4,5,6,7],destino=null,fin; // la parada 1 es solo el paso por la puerta
   function ir(n){destino=+n;clearTimeout(fin);fin=setTimeout(function(){destino=null;},1400);
     scrollTo({top:tour.offsetTop+(tour.offsetHeight-innerHeight)*n/7,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});marcar();}
+  window.irA=ir;
   function aqui(){return destino!==null?destino:(scrollY-tour.offsetTop)/(tour.offsetHeight-innerHeight)*7;}
   function previa(){var a=aqui();return PARADAS.filter(function(x){return x<a-.3;}).pop();}
   function proxima(){var a=aqui();return PARADAS.filter(function(x){return x>a+.3;})[0];}
@@ -421,7 +429,7 @@ async function iniciar(){
     navy:std({map:rep(mNavy,1.5,1.5),roughness:.5,metalness:0,envMapIntensity:.8}),
     panel:std({color:0x0b1f3a,roughness:.5,metalness:.1}),negro:std({color:0x020814,roughness:.22,metalness:.6}),
     techo:std({color:0x06162b,roughness:.8}),
-    calida:luz(0xffdfae,1.5),blanca:luz(0xfff3dd,1.7),vitrina:new THREE.MeshBasicMaterial({map:brillo}),
+    zona:new THREE.MeshBasicMaterial({transparent:true,opacity:0}),calida:luz(0xffdfae,1.5),blanca:luz(0xfff3dd,1.7),vitrina:new THREE.MeshBasicMaterial({map:brillo}),
     vidrio:new THREE.MeshStandardMaterial({color:0xbfd6ee,metalness:.2,roughness:.03,transparent:true,opacity:.2,envMapIntensity:2,depthWrite:false}),
     marfil:std({color:0xf7f9fc,roughness:.35})
   };
@@ -455,9 +463,11 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
   const FIESTA=window.fiestaHoy();
   const mundos=[];
   function construir(){
-    const g=new THREE.Group(),m={g,puertas:[],gira:[],orbe:null,anillos:[]};
+    const g=new THREE.Group(),m={g,zonas:[],puertas:[],gira:[],orbe:null,anillos:[]};
     const caja=(w,h,d,x,y,z,mat,p=g)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);p.add(o);return o;};
-    const plano=(w,h,x,y,z,mat,ry=0,p=g)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);o.position.set(x,y,z);o.rotation.y=ry;p.add(o);return o;};
+    const zona=(w,h,x,y,z,que,ry=0,p=g)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),M.zona);o.position.set(x,y,z);o.rotation.y=ry;o.visible=false;o.userData.que=que;p.add(o);m.zonas.push(o);}; // área invisible que recibe el clic
+    const anuncio=new Map([[T.insight,'insight'],[T.nexo,'nexopay'],[T.caja,'nexopay'],[T.vigia,'vigia'],[T.numax,'numax']]);
+    const plano=(w,h,x,y,z,mat,ry=0,p=g)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);o.position.set(x,y,z);o.rotation.y=ry;p.add(o);if(anuncio.has(mat))zona(w*1.12,h*1.1,x,y,z+.02,anuncio.get(mat),ry,p);return o;};
     const cil=(r,h,x,y,z,mat,r2=r,p=g)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r2,h,64),mat);o.position.set(x,y,z);p.add(o);return o;};
     const marco=(w,h,x,y,z,e,mat=M.oro,p=g)=>{caja(w+e*2,e,e,x,y+h/2+e/2,z,mat,p);caja(w+e*2,e,e,x,y-h/2-e/2,z,mat,p);caja(e,h,e,x-w/2-e/2,y,z,mat,p);caja(e,h,e,x+w/2+e/2,y,z,mat,p);};
     const texto=(t,s,d,x,y,z,mat,ry=0)=>{const o=new THREE.Mesh(TG(t,s,d),mat);o.position.set(x,y,z);o.rotation.y=ry;g.add(o);return o;};
@@ -504,6 +514,7 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
       plano(1.28,2.6,0,1.72,.095,T.vigia,0,q);const b=new THREE.Mesh(new RoundedBoxGeometry(1.6,.3,.7,4,.05),M.oro);b.position.y=.15;q.add(b);}
 
     /* puertas */
+    zona(3.5,4.4,0,2.3,.3,'entrar');
     for(const s of[-1,1]){const p=new THREE.Group();p.position.set(s*1.3,0,-.5);g.add(p);m.puertas.push([p,s]);
       plano(2.5,4.4,0,2.25,0,M.vidrio,0,p);marco(2.4,4.3,0,2.25,0,.07,M.oro,p);const t=caja(.07,1.5,.16,-s*1.05,2.1,.12,M.oro,p);}
 
@@ -629,6 +640,21 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
     const fuera=scrollY>tour.offsetTop+alto()+innerHeight*.5,sala=!fuera&&cerca>=2&&cerca<=5?[0,1,1,2][cerca-2]:-1;
     if(sala!==window.sala){window.sala=sala;if(sala>=0)window.pintaSlogan(sala);}
   }
+  /* ---------- clic en los anuncios ---------- */
+  const rayo=new THREE.Raycaster(),punto=new THREE.Vector2(),globo=document.getElementById('globo');rayo.far=19;
+  const GLOBO={entrar:'Entrar a la tienda',insight:'Abrir Insight',vigia:'Descargar VIGIA gratis',numax:'Abrir NUMAX',nexopay:'Conocer NexoPay'};
+  const enCaja=()=>Math.abs(s-6)<.5;
+  function anuncioEn(x,y){const b=canvas.getBoundingClientRect();punto.set((x-b.left)/b.width*2-1,1-(y-b.top)/b.height*2);rayo.setFromCamera(punto,C);
+    const h=rayo.intersectObjects(mundos[0].zonas,false)[0];return h?h.object.userData.que:null;}
+  let raton=null;
+  addEventListener('pointermove',e=>{raton=e.pointerType==='mouse'&&e.target===canvas?[e.clientX,e.clientY]:null;},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{raton=null;});
+  function senalar(){const q=raton&&anuncioEn(...raton);canvas.style.cursor=q?'pointer':'';globo.style.opacity=q?1:0;
+    if(q){const t=q==='nexopay'&&enCaja()?'Quiero que me avisen':GLOBO[q];if(globo.textContent!==t)globo.textContent=t;globo.style.transform=`translate(${Math.min(raton[0]+16,innerWidth-220)}px,${raton[1]+18}px)`;}}
+  canvas.addEventListener('click',e=>{const q=anuncioEn(e.clientX,e.clientY);if(!q)return;
+    if(q==='entrar')window.irA(2);else if(q==='nexopay'&&!enCaja())window.irA(6);
+    else document.querySelector(`[data-anuncio="${q}"]`).click();}); // usa el enlace normal de la página
+
   function cuadro(t){
     const ob=objetivo(),dt=Math.min(.1,Math.max(0,(t-reloj)/1000));reloj=t;s+=(ob-s)*(quieto?1:1-Math.exp(-dt*5.3)); /* mismo ritmo en equipos lentos y rápidos */
     if(Math.abs(ob-s)<.0004)s=ob;
@@ -642,6 +668,7 @@ const barras=(x,w)=>{x.fillStyle='#f3c35f';x.beginPath();x.roundRect(60,720,w-12
       m.gira.forEach(([f,r,y],n)=>{f.rotation.y=r+Math.sin(k*.7+n)*.14;f.position.y=y+Math.sin(k*.9+n*2)*.05;});
       m.orbe.rotation.y=k*.25;m.anillos.forEach((a,n)=>{a.rotation.x=1.2+n*.5+k*(.2+n*.07);a.rotation.y=n*.9+k*.13;});}
     if(confeti&&(confeti.visible=s<1)){const a=confeti.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*(.35+(i%7)*.07);if(y<0)y+=8;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(k*1.3+i)*dt*.25);}a.needsUpdate=true;}
+    senalar();
     textos();R.render(S,C);
   }
   let visible=true;
